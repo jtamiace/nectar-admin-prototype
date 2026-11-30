@@ -1607,8 +1607,8 @@ function adminModal(){
     return mwrap('New message',`<div style="display:grid;gap:12px">${card('Prompt','Prompts','Recurring questions for groups. No Meta review necessary.')}${card('Announcement','Announcement','One-time news or reminder.')}</div>`,btnF('CANCEL','closeModal')+btnP('CONTINUE','doNewType'))}
   case 'a-pdf':{const e=S.ad.ed;const grp=e.id==='across';const pv=pvTarget(e).cur;const g=grp?(pv?.name||'Tororo · Biology S2'):'Tororo · Biology S2';
     const page=(inner)=>`<div class="pdfpage">${inner}</div>`;
-    const body=grp?page(`<div class="pdfh">Weekly digest · ${e.every==='Every 2 weeks'?'18 – 31 Jan':'18 – 24 Jan'}</div><div class="cap">For ${esc(g)} · Shared themes from all circles. No names.</div>
-        <h4>What circles talked about</h4><ul><li>Using everyday objects in practicals</li><li>Keeping quiet learners involved in group work</li><li>Checking understanding before moving on</li></ul>
+    const body=grp?page(`<div class="pdfh">Weekly digest · ${e.every==='Every 2 weeks'?'18 – 31 Jan':'18 – 24 Jan'}</div><div class="cap">For ${esc(g)} · Shared themes from all groups</div>
+        <h4>What groups talked about</h4><ul><li>Using everyday objects in practicals</li><li>Keeping quiet learners involved in group work</li><li>Checking understanding before moving on</li></ul>
         <h4>A bright spot</h4><p>One circle used a cup of tea and sugar to explain osmosis. Others tried it the next day.</p>
         <h4>Try this week</h4><p>Ask learners to explain an idea using something on their desk.</p>`)
       :page(`<div class="pdfh">Weekly digest · 18 – 24 Jan</div><div class="cap">For ${esc(pv?.name||'Ruth Okot')} · ${esc(g)} and 2 other circles</div>
