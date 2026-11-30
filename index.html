@@ -1185,7 +1185,7 @@ function templatesTable(){
     ${selF('f-ts','Status',fs,[{v:'',t:'All'},{v:'scheduled',t:'Scheduled'},{v:'approved',t:'Approved'},{v:'pending',t:'Pending'},{v:'rejected',t:'Rejected'},{v:'paused',t:'Paused'},{v:'draft',t:'Draft'}],'ad.f.tplStatus')}
     ${selF('f-tt','Type',ft,[{v:'',t:'All'},'Prompt','Announcement','Automatic'],'ad.f.tplType')}</div>
     <table class="atable"><colgroup><col style="width:22%"><col style="width:100px"><col style="width:140px"><col style="width:90px"><col><col style="width:110px"><col style="width:100px"><col style="width:120px"><col style="width:48px"></colgroup>
-    <thead><tr><th>${sortH('tpl','name','Message')}</th><th>${sortH('tpl','type','Type')}</th><th>Author</th><th>Recipients</th><th>Frequency</th><th>${sortH('tpl','sched','Scheduled')}</th><th>${sortH('tpl','created','Created')}</th><th>${sortH('tpl','status','Status')}</th><th></th></tr></thead>
+    <thead><tr><th>${sortH('tpl','name','Message')}</th><th>${sortH('tpl','type','Type')}</th><th>Author</th><th>Recipients</th><th>Trigger</th><th>${sortH('tpl','sched','Scheduled')}</th><th>${sortH('tpl','created','Created')}</th><th>${sortH('tpl','status','Status')}</th><th></th></tr></thead>
     <tbody>${rows||'<tr><td colspan="9" class="ann" style="text-align:center;padding:32px">No messages match</td></tr>'}</tbody></table>`;
 }
 
