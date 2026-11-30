@@ -201,6 +201,12 @@ table.sect{scroll-margin-top:124px}
 .sidenav hr{border:0;border-top:1px solid #e0e0e0;margin:12px 0}
 .pweek textarea{overflow:hidden;resize:none!important}
 .half{max-width:calc(50% - 8px)}
+.field.disabled{opacity:.6}.field.disabled input{cursor:not-allowed}
+.pdfcard:hover{background:#e8e8e8!important}
+.pdfview{background:#e0e0e0;border-radius:4px;padding:20px;max-height:55vh;overflow:auto}
+.pdfpage{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.2);padding:32px 36px;font-size:13px;line-height:1.5;max-width:560px;margin:0 auto}
+.pdfpage .pdfh{font-size:18px;font-weight:700;margin-bottom:2px}.pdfpage h4{font-size:14px;margin:18px 0 6px}.pdfpage ul{margin:0;padding-left:18px}.pdfpage p{margin:0}
+.pdft{width:100%;border-collapse:collapse}.pdft th,.pdft td{text-align:left;padding:4px 8px;border-bottom:1px solid #eee}
 .vpill{display:inline-block;vertical-align:baseline;background:#e8edfe;color:#3354d9;border:0;border-radius:4px;padding:1px 8px;margin:0 3px;font:inherit;font-size:15px;line-height:1.5;cursor:pointer}
 .vpill:hover,.vpill:focus{background:#d6defd;outline:2px solid #4368f5;outline-offset:1px}
 .tokfield.tokerr{border-bottom:2px solid var(--error);padding-bottom:7px}.tokfield.tokerr>label{color:var(--error)}
@@ -498,8 +504,8 @@ function wizard(inner,{cont='Continue',contAct='next',contDisabled=false,back=tr
     ${back?'<button class="btn secondary" data-act="back">BACK</button>':''}
     <button class="btn primary" data-act="${contAct}" ${contDisabled?'disabled':''}>${cont}</button></div>`;
 }
-const field=(id,label,val,{err,help,type='text',model}={})=>`<div><div class="field ${err?'error':''}">
-  <input id="${id}" type="${type}" value="${esc(val)}" placeholder=" " data-model="${model||id}" autocomplete="off"><label for="${id}">${label}</label></div>
+const field=(id,label,val,{err,help,type='text',model,disabled}={})=>`<div><div class="field ${err?'error':''} ${disabled?'disabled':''}">
+  <input id="${id}" type="${type}" value="${esc(val)}" placeholder=" " data-model="${model||id}" autocomplete="off" ${disabled?'disabled':''}><label for="${id}">${label}</label></div>
   ${err?`<div class="errtext">${err}</div>`:help?`<div class="help">${help}</div>`:''}</div>`;
 function selectField(id,label,val,opts,{model,ph,compact=false,act}={}){
   const o=(ph?`<option value="">${ph}</option>`:'')+opts.map(x=>`<option value="${esc(x.v)}" ${x.v===val?'selected':''} ${x.dis?'disabled':''}>${esc(x.t)}</option>`).join('');
@@ -996,7 +1002,7 @@ function seedFromWizard(){const a=seedAdmin();a.launched=false;a.emptySched=true
 function seedTemplates(){
   const T=(id,name,desc,type,author,rec,freq,sched,created,status,extra={})=>({id,name,desc,type,author,rec,freq,sched,created,status,...extra});
   return [
-   T('across','Across the circles','Shared themes from all groups. No names.','Automatic','Nectar','Groups','Every 2nd Wednesday','Wed 3 Feb · 16:00 EAT','4 Jan 2027','approved',{body:['Across the circles this week: ',{v:'themes'},' Themes only, no names.']}),
+   T('across','Weekly digest - For groups','Shared themes from all groups, attached as a PDF. No names.','Automatic','Nectar','Groups','Every 2 weeks','Wed 3 Feb · 16:00 EAT','4 Jan 2027','approved',{media:{state:'done',file:'digest-groups-sample.pdf',meta:'Sample for Meta review · PDF · 2 pages · 140 KB',kind:'PDF'},day:'Wednesday',time:'16:00',every:'Every 2 weeks',body:['Hi ',{v:'group'},'! Here’s what the circles talked about. Open the file to read it.']}),
    T('invite','Group invite','Meta’s invite link template, to join the group.','Automatic','Nectar','Teachers','When a group is created',null,'4 Jan 2027','approved',{trigger:true,body:['Hi! ',{v:'trainer'},' has invited you to join ',{v:'group'},' on WhatsApp.']}),
    T('joinrem','Join reminder','One reminder for teachers who haven’t joined.','Automatic','Nectar','Teachers','2 days after the invite',null,'4 Jan 2027','approved',{trigger:true,body:['Reminder: your group ',{v:'group'},' is waiting for you. Tap the link to join.']}),
    T('midterm','Mid-term break','Circles pause for mid-term break, 15 – 19 Feb.','Announcement','Grace Akello','Groups','Once','Fri 22 Jan · 10:00 EAT','18 Jan 2027','pending',{body:['Circles pause for mid-term break, 15 – 19 Feb. The next prompt arrives on ',{v:'nextdate'},'.']}),
@@ -1006,7 +1012,7 @@ function seedTemplates(){
    T('reflect','Reflect privately invitation','Invites a teacher to reflect 1:1 with the bot.','Automatic','Nectar','Teachers','After a teacher reacts to the prompt',null,'4 Jan 2027','approved',{trigger:true,body:['Want to think this through privately? Reply REFLECT and I’ll ask you a few questions.']}),
    T('privacy','Remove private information','Asks a teacher to delete a message with student details.','Automatic','Nectar','Teachers','When student information is posted',null,'4 Jan 2027','approved',{trigger:true,body:['Your last message may include a student’s private information. Please delete it from the group.']}),
    T('ontopic','Stay on topic reminder','A gentle reminder to keep the chat on teaching.','Automatic','Nectar','Groups','When a trainer acts on a flag',null,'6 Jan 2027','paused',{trigger:true,body:['A quick reminder: this circle is for sharing teaching moments. Thanks for keeping it on topic!']}),
-   T('digest','Weekly digest','Each trainer’s weekly digest, attached as a PDF.','Automatic','Nectar','Trainers','Every Thursday','Thu 21 Jan · 17:00 EAT','4 Jan 2027','rejected',{reason:'template body cannot end in a variable',media:{state:'done',file:'digest-sample.pdf',meta:'Sample for Meta review · PDF · 3 pages · 180 KB',kind:'PDF'},day:'Thursday',time:'17:00',repeat:'Weekly',body:['Hi ',{v:'trainer'},', here’s the digest for your circles for ',{v:'weekdates'}],footer:'Tororo Science & Maths pilot'}),
+   T('digest','Weekly digest - Trainers','Each trainer’s weekly digest, attached as a PDF.','Automatic','Nectar','Trainers','Every Thursday','Thu 21 Jan · 17:00 EAT','4 Jan 2027','rejected',{reason:'template body cannot end in a variable',media:{state:'done',file:'digest-sample.pdf',meta:'Sample for Meta review · PDF · 3 pages · 180 KB',kind:'PDF'},day:'Thursday',time:'17:00',repeat:'Weekly',every:'Every week',body:['Hi ',{v:'trainer'},', here’s the digest for your circles for ',{v:'weekdates'}],footer:'Tororo Science & Maths pilot'}),
    T('weekly','Weekly prompt','The week’s reflection question.','Prompt','Kenneth Oroma','Groups','Every Monday','Mon 25 Jan · 08:00 EAT','5 Jan 2027','approved',{date:'Mon 25 Jan 2027',time:'08:00',repeat:'Weekly',header:['Week ',{v:'week'},' reflection'],body:['Hi ',{v:'group'},'! This week’s question: what is one thing you tried because of something a colleague shared? Share a bright spot here, or reply REFLECT to think it through privately.'],footer:'Only your circle sees your replies.'}),
    T('checkin','Weekly check-in','Reply with one word that describes your teaching this week.','Prompt','Kenneth Oroma','Groups','Every Sunday','Sun 24 Jan · 18:00 EAT','5 Jan 2027','paused',{body:['Reply with one word that describes your teaching this week, and one thing you want to try next week.']})
   ];
@@ -1080,8 +1086,8 @@ function sampleItems(off){
   const wItem=(st,fallback)=>({day:PDAYS.indexOf(ws?.day||'Monday'),time:ws?.time||'08:00',title:ws?.name||'Weekly prompts',desc:`Prompt ${wk} · ${wq?wq.q:fallback}`,type:'Prompt',author:'Kenneth Oroma',rec:ws?planRecLabel(ws):'18 groups',to:'All groups',status:wq?(wq.status==='draft'?'draft':st):st,tpl:'s:weekly'});
   if(off===0) return [
    wItem('sent',PROMPT_POOL[0]),
-   {day:2,time:'16:00',title:'Across the circles',desc:'Shared summary, generated from this week’s group discussions. Themes only, no names.',type:'Automatic',author:'Nectar',rec:'18 groups',to:'All groups',status:'sent',tpl:'across'},
-   {day:3,time:'17:00',title:'Weekly digest',desc:'Hi Ruth Okot, here’s the digest for your circles for 18 – 24 Jan. (PDF attached)',type:'Automatic',author:'Nectar',rec:'6 trainers',to:'Ruth Okot',status:'rejected',tpl:'digest'},
+   {day:2,time:'16:00',title:'Weekly digest - For groups',desc:'Shared themes from all groups, attached as a PDF. No names.',type:'Automatic',author:'Nectar',rec:'18 groups',to:'All groups',status:'sent',tpl:'across'},
+   {day:3,time:'17:00',title:'Weekly digest - Trainers',desc:'Hi Ruth Okot, here’s the digest for your circles for 18 – 24 Jan. (PDF attached)',type:'Automatic',author:'Nectar',rec:'6 trainers',to:'Ruth Okot',status:'rejected',tpl:'digest'},
    {day:3,time:'17:00',title:'Prompt for review',desc:'Week 2 · What is one thing you tried this week because of something a colleague shared?',type:'Prompt',author:'Kenneth Oroma',rec:'6 trainers',to:'Ruth Okot',status:S.ad.tplStatus?.review||'approved',tpl:'review',act:'EDIT PROMPT'},
    {day:4,time:'10:00',title:'Mid-term break',desc:'Circles pause for mid-term break, 15 – 19 Feb. The next prompt arrives on Monday 22 Feb.',type:'Announcement',author:'Grace Akello',rec:'18 groups',to:'All groups',status:'pending',tpl:'midterm'},
    {day:6,time:'09:00',note:'Edits to Monday’s prompt close'},
@@ -1089,8 +1095,8 @@ function sampleItems(off){
   const qs=['What is one thing you tried this week because of something a colleague shared?','Describe a question a learner asked that made you think.','What did you change in a lesson after it didn’t go as planned?','Share one way you checked understanding this week.'];
   return [
    wItem('scheduled',qs[(wk-2)%qs.length]),
-   ...(wk%2===1?[{day:2,time:'16:00',title:'Across the circles',desc:'Shared summary, generated from this week’s group discussions. Themes only, no names.',type:'Automatic',author:'Nectar',rec:'18 groups',to:'All groups',status:'approved',tpl:'across'}]:[]),
-   {day:3,time:'17:00',title:'Weekly digest',desc:`Hi Ruth Okot, here’s the digest for your circles. (PDF attached)`,type:'Automatic',author:'Nectar',rec:'6 trainers',to:'Ruth Okot',status:'rejected',tpl:'digest'},
+   ...(wk%2===1?[{day:2,time:'16:00',title:'Weekly digest - For groups',desc:'Shared themes from all groups, attached as a PDF. No names.',type:'Automatic',author:'Nectar',rec:'18 groups',to:'All groups',status:'approved',tpl:'across'}]:[]),
+   {day:3,time:'17:00',title:'Weekly digest - Trainers',desc:`Hi Ruth Okot, here’s the digest for your circles. (PDF attached)`,type:'Automatic',author:'Nectar',rec:'6 trainers',to:'Ruth Okot',status:'rejected',tpl:'digest'},
    {day:3,time:'17:00',title:'Prompt for review',desc:`Week ${wk+1} · ${qs[(wk-1)%qs.length]}`,type:'Prompt',author:'Kenneth Oroma',rec:'6 trainers',to:'Ruth Okot',status:'approved',tpl:'review',act:'EDIT PROMPT'},
    {day:6,time:'18:00',title:'Weekly check-in',desc:`Week ${wk} · Reply with one word that describes your teaching this week, and one thing you want to try next week.`,type:'Prompt',author:'Kenneth Oroma',rec:'18 groups',to:'All groups',status:S.ad.checkinStatus||'paused',tpl:'checkin'}];
 }
@@ -1236,7 +1242,7 @@ function scrPlan(){
   const inner=`<div class="apage" style="max-width:1300px">
     <h1 class="h3" style="font-size:24px">${pe.isNew?'New prompt':esc(pe.name||'Prompts')}</h1>
     <div class="tplgrid" style="margin-top:20px"><div>
-      <div class="half">${field('pl-name','Name',pe.name,{model:'ad.pe.name',err:err.name})}</div>
+      <div class="half">${field('pl-name','Title',pe.name,{model:'ad.pe.name',err:err.name,help:'Only admins see this'})}</div>
       <div class="h5" style="margin:20px 0 8px">When</div><div class="grid4">${selF('pl-day','Day',pe.day,PDAYS,'ad.pe.day')}${timeField('pl-time','Time',pe.time,'ad.pe.time')}${tzField('pl-tz',pe.tz||'Africa/Kampala','ad.pe.tz')}${selF('pl-rec','Recipients',pe.rec,recOpts,'ad.pe.rec')}</div>
       <div style="margin-top:16px">${rows||'<div class="ann" style="padding:16px 0">No prompts yet</div>'}</div>
       <div style="padding-top:4px"><button class="btn flat" data-act="planAdd">${I('add','sm')}ADD PROMPT</button></div>
@@ -1252,8 +1258,8 @@ Object.assign(A,{
   planMove(el){const pe=S.ad.pe;const i=+el.dataset.i,j=i+(+el.dataset.d);if(j<0||j>=pe.weeks.length)return;planReorder(pe,i,j);render();document.querySelector(`[data-act=planMove][data-i="${j}"][data-d="${el.dataset.d}"]`)?.focus()},
   planRedraft(el){const pe=S.ad.pe;const w=pe.weeks[+el.dataset.i];const next=PROMPT_POOL.find(q=>!pe.weeks.some(x=>x.q.includes(q)))||PROMPT_POOL[(PROMPT_POOL.indexOf(w.q)+1)%PROMPT_POOL.length];
     w.q=next;w.src='nectar';delete S.ad.peErr[+el.dataset.i];pe.sel=+el.dataset.i;render()},
-  planSave(){const pe=S.ad.pe;if(!pe.name.trim()){S.ad.peErr={name:'Enter a name'};render();return}saveSeries(pe);S.ad.stab='tpl';snack('Draft saved');render()},
-  planSchedule(){const pe=S.ad.pe;const err={};if(!pe.name.trim())err.name='Enter a name';pe.weeks.forEach((w,i)=>{if(!w.q.trim())err[i]='Write a question or remove this prompt'});
+  planSave(){const pe=S.ad.pe;if(!pe.name.trim()){S.ad.peErr={name:'Enter a title'};render();return}saveSeries(pe);S.ad.stab='tpl';snack('Draft saved');render()},
+  planSchedule(){const pe=S.ad.pe;const err={};if(!pe.name.trim())err.name='Enter a title';pe.weeks.forEach((w,i)=>{if(!w.q.trim())err[i]='Write a question or remove this prompt'});
     if(Object.keys(err).length){S.ad.peErr=err;render();return}
     pe.weeks.forEach(w=>{w.q=w.q.trim();if(w.status!=='sent')w.status='scheduled'});const x=saveSeries(pe);
     S.ad.stab='cal';S.ad.week=Math.max(0,x.weeks.findIndex(w=>w.status==='scheduled'));
@@ -1286,7 +1292,7 @@ const deep=o=>JSON.parse(JSON.stringify(o));
 function openEditor(id,opts={}){
   const t=id?AD().templates.find(x=>x.id===id):null;
   const e=t?{isNew:false,id:t.id,kind:t.type,name:t.name,status:t.status,trigger:!!t.trigger,triggerLabel:t.triggerLabel,triggerVal:t.triggerVal||'2 weeks',
-      date:t.date||(t.sched?t.sched.split(' · ')[0]+' 2027':'Mon 8 Feb 2027'),time:t.time||(t.sched?t.sched.split(' · ')[1].replace(' EAT',''):'08:00'),repeat:t.repeat||(t.freq==='Once'?'Does not repeat':'Weekly'),day:t.day||'Thursday',
+      date:t.date||(t.sched?t.sched.split(' · ')[0]+' 2027':'Mon 8 Feb 2027'),time:t.time||(t.sched?t.sched.split(' · ')[1].replace(' EAT',''):'08:00'),repeat:t.repeat||(t.freq==='Once'?'Does not repeat':'Weekly'),day:t.day||'Thursday',every:t.every||'Every week',
       recMode:t.recMode||{Groups:'allGroups',Trainers:'allTrainers',Teachers:'fixed'}[t.rec]||'allGroups',recFixed:t.rec==='Teachers'?'Teachers who haven’t joined':'',recDistrict:t.recDistrict||'',recGroups:t.recGroups||[],recTrainers:t.recTrainers||[],
       tz:t.tz||'Africa/Kampala',headerType:t.media?'media':'text',header:norm(deep(t.header||[])),body:norm(deep(t.body||[''])),footer:t.footer||'',media:t.media?deep(t.media):{state:'empty'},reason:t.reason,sent:opts.sent}
     :{isNew:true,tz:'Africa/Kampala',kind:opts.kind||'Prompt',name:'',status:'draft',date:'Mon 8 Feb 2027',time:'08:00',repeat:opts.kind==='Announcement'?'Does not repeat':'Weekly',recMode:'allGroups',recDistrict:'',recGroups:[],recTrainers:[],headerType:'text',header:norm([]),body:norm([]),footer:'',media:{state:'empty'}};
@@ -1338,7 +1344,7 @@ function pvPicker(e){const vars=e.body.concat(e.header).some(t=>t&&typeof t!=='s
 function previewHtml(){
   const e=S.ad.ed;const head=e.headerType==='text'?pvText(e,e.header):'';
   const fixedDoc=e.kind==='Automatic'&&e.media.kind==='PDF';const pvT=pvTarget(e).cur;
-  const media=fixedDoc?`<div class="row" style="gap:10px;background:#f2f2f2;border-radius:4px;padding:8px;margin-bottom:8px"><span class="pdf">PDF</span><div><div style="font-weight:600">Digest – ${esc(pvT?.name||'Ruth Okot')} – 18–24 Jan.pdf</div><div class="cap">3 pages · PDF · 180 KB</div></div></div>`:e.headerType==='media'&&e.media.state==='done'?`<div class="row" style="gap:10px;background:#f2f2f2;border-radius:4px;padding:8px;margin-bottom:8px"><span class="pdf" style="${e.media.kind==='PDF'?'':'background:#5c8ee6'}">${e.media.kind||'IMG'}</span><div><div style="font-weight:600">${esc(e.media.file)}</div><div class="cap">${esc(e.media.meta||'')}</div></div></div>`:'';
+  const media=fixedDoc?`<button class="row pdfcard" data-act="openSamplePdf" aria-label="Open sample PDF" style="gap:10px;background:#f2f2f2;border-radius:4px;padding:8px;margin-bottom:8px;width:100%;border:0;text-align:left;cursor:pointer;font:inherit"><span class="pdf">PDF</span><div><div style="font-weight:600">Digest – ${esc(pvT?.name||'Ruth Okot')} – ${e.every==='Every 2 weeks'?'18–31 Jan':'18–24 Jan'}.pdf</div><div class="cap">Sample · ${e.id==='across'?'2':'3'} pages</div></div></button>`:e.headerType==='media'&&e.media.state==='done'?`<div class="row" style="gap:10px;background:#f2f2f2;border-radius:4px;padding:8px;margin-bottom:8px"><span class="pdf" style="${e.media.kind==='PDF'?'':'background:#5c8ee6'}">${e.media.kind||'IMG'}</span><div><div style="font-weight:600">${esc(e.media.file)}</div><div class="cap">${esc(e.media.meta||'')}</div></div></div>`:'';
   const warn=e.body.concat(e.header).some(t=>t&&t.v==='trainer')&&AD().groups.some(g=>!g.trainer)&&recGroupList(e).some(g=>!g.trainer)
     ?`<div class="note" style="margin-top:12px;color:#000">${I('warn','sm')}<span>${(()=>{const ng=recGroupList(e).filter(g=>!g.trainer);return ng.length===1?`${esc(ng[0].name)} has no trainer, so Trainer name will be empty.`:`${ng.length} groups have no trainer, so Trainer name will be empty.`})()}</span></div>`:'';
   return `<div class="preview"><div class="bubble">${media}${head?`<div style="font-weight:600;margin-bottom:6px">${esc(head)}</div>`:''}${esc(pvText(e,e.body))||'<span class="ann">Message preview</span>'}${e.footer?`<div class="cap" style="margin-top:8px">${esc(e.footer)}</div>`:''}</div></div>${warn}`;
@@ -1349,13 +1355,13 @@ const PLAIN_REASON={'template body cannot end in a variable':'It can’t end wit
 function scrTpl(){
   const e=S.ad.ed;const auto=e.kind==='Automatic';const a=AD();
   const statusBadge=e.isNew||e.status==='rejected'?'':chip(e.status);
-  const nameField=(e.isNew||e.kind==='Announcement')?`<div class="half">${field('ed-name','Name',e.name,{model:'ad.ed.name',err:S.ad.edErr.name})}</div>`:'';
+  const nameField=(e.isNew||e.kind==='Announcement')?`<div class="half">${field('ed-name','Title',e.name,{model:'ad.ed.name',err:S.ad.edErr.name,help:'Only admins see this'})}</div>`:`<div class="half">${field('ed-name','Title',e.name,{model:'ad.ed.name',disabled:true})}</div>`;
   const rb=recipientsBlock(e);const n=recSummary(e).n;
   const costLine=`<div class="row" style="gap:6px;margin-top:16px"><span>Estimated cost per send: ≈ $X.XX</span><span class="tip tipw ann" tabindex="0" aria-label="How this is estimated" data-tip="${n} recipients${toGroups(e)?` in ${plural(recGroupList(e).length,'group')}`:''} × Utility rate (Rest of Africa). Final cost depends on delivery." style="display:inline-flex;cursor:help">${I('info','sm')}</span></div>`;
   const when=e.trigger?`<div><div class="h5" style="margin-bottom:8px">When it’s sent</div><div class="grid4"><div style="grid-column:span 2">${e.triggerLabel?selF('ed-trig',e.triggerLabel,e.triggerVal,['1 week','2 weeks','3 weeks','4 weeks'],'ad.ed.triggerVal'):`<div class="ann" style="padding-top:12px">${esc(a.templates.find(t=>t.id===e.id)?.freq||'')}</div>`}</div>${rb.field}</div>${rb.sub}${costLine}</div>`
-    :`<div><div class="h5" style="margin-bottom:8px">When</div><div class="grid4">${auto?selF('ed-day','Day',e.day,ALLDAYS,'ad.ed.day'):dateField('ed-date','Date',e.date,'ad.ed.date')}${timeField('ed-time','Time',e.time,'ad.ed.time')}${tzField('ed-tz',e.tz,'ad.ed.tz')}${rb.field}</div>${rb.sub}${costLine}</div>`;
+    :`<div><div class="h5" style="margin-bottom:8px">When</div><div class="grid4">${auto?selF('ed-every','Frequency',e.every||'Every week',['Every week','Every 2 weeks'],'ad.ed.every')+selF('ed-day','Day',e.day,ALLDAYS,'ad.ed.day'):dateField('ed-date','Date',e.date,'ad.ed.date')}${timeField('ed-time','Time',e.time,'ad.ed.time')}${tzField('ed-tz',e.tz,'ad.ed.tz')}${rb.field}</div>${rb.sub}${costLine}</div>`;
   const m=e.media;const fixedDoc=auto&&m.kind==='PDF';
-  const mediaBox=fixedDoc?`<div class="mediabox"><div class="cap" style="margin-bottom:6px">Header</div><div class="row"><span class="pdf">PDF</span><div style="flex:1"><div style="font-weight:600">${esc(e.name)} PDF</div><div class="cap">Made by Nectar each week</div></div><button class="btn flat" style="color:#000" data-act="notInProto">VIEW SAMPLE</button></div></div>`
+  const mediaBox=fixedDoc?`<div class="mediabox"><div class="cap" style="margin-bottom:6px">Header</div><div class="row"><span class="pdf">PDF</span><div style="flex:1"><div style="font-weight:600">Weekly digest PDF</div><div class="cap">Made by Nectar ${e.every==='Every 2 weeks'?'every 2 weeks':'each week'}</div></div><button class="btn flat" style="color:#000" data-act="openSamplePdf">VIEW SAMPLE</button></div></div>`
     :m.state==='done'?`<div class="mediabox"><div class="cap" style="margin-bottom:6px">Header ${m.kind==='PDF'?'document':'image'}</div><div class="row"><span class="pdf" style="${m.kind==='PDF'?'':'background:#5c8ee6'}">${m.kind||'IMG'}</span><div style="flex:1"><div style="font-weight:600">${esc(m.file)}</div><div class="cap">${esc(m.meta)}</div></div>
         <button class="btn flat" style="color:#000" data-act="mediaPick">REPLACE</button><button class="btn flat danger" data-act="mediaRm">REMOVE</button></div></div>
       <div class="help" style="margin-left:0">Image up to 5 MB · Video up to 16 MB · PDF up to 100 MB</div>`
@@ -1420,7 +1426,7 @@ function convMessages(g){
    {who:p(1),time:'09:30',text:`That’s lovely ${p(0).split(' ')[0]}. I might borrow the tea idea for my S1s.`},
    {who:p(2),time:'12:02',img:1,text:'Our bean germination results, day 5. The learners recorded everything themselves this time.'},
    {sep:'Wed 20 Jan'},
-   {bot:1,time:'16:00',tag:'Across the circles · template',text:'Across the circles this week: groups shared ways to use everyday objects in practicals, and tips for keeping large classes on task. Themes only, no names.',meta:`Delivered to ${m.length} · Read by ${Math.max(0,m.length-2)}`},
+   {bot:1,time:'16:00',tag:'Weekly digest - For groups · template',text:'This fortnight across the circles: groups shared ways to use everyday objects in practicals, and tips for keeping large classes on task. Themes only, no names.',meta:`Delivered to ${m.length} · Read by ${Math.max(0,m.length-2)}`},
    {sep:'Today'},
    {who:p(3),time:'14:20',text:'Has anyone tried peer marking with large classes? I have 84 in S2.'},
    {who:p(0),time:'14:32',text:'Yes, I give each row a short checklist and they swap books. It saves me a lot of marking time.'}];
@@ -1579,6 +1585,17 @@ function adminModal(){
   switch(S.modal){
   case 'a-newtype':{const card=(v,title,desc)=>`<label class="opt ${md.kind===v?'on':''}" style="padding:16px 20px"><input type="radio" name="ntype" value="${v}" data-change="mNewType" ${md.kind===v?'checked':''}><div><div class="h5">${title}</div><div class="ann" style="margin-top:4px">${desc}</div></div></label>`;
     return mwrap('New message',`<div style="display:grid;gap:12px">${card('Prompt','Prompts','Recurring questions for groups. No Meta review necessary.')}${card('Announcement','Announcement','One-time news or reminder.')}</div>`,btnF('CANCEL','closeModal')+btnP('CONTINUE','doNewType'))}
+  case 'a-pdf':{const e=S.ad.ed;const grp=e.id==='across';const pv=pvTarget(e).cur;const g=grp?(pv?.name||'Tororo · Biology S2'):'Tororo · Biology S2';
+    const page=(inner)=>`<div class="pdfpage">${inner}</div>`;
+    const body=grp?page(`<div class="pdfh">Weekly digest · ${e.every==='Every 2 weeks'?'18 – 31 Jan':'18 – 24 Jan'}</div><div class="cap">For ${esc(g)} · Shared themes from all circles. No names.</div>
+        <h4>What circles talked about</h4><ul><li>Using everyday objects in practicals</li><li>Keeping quiet learners involved in group work</li><li>Checking understanding before moving on</li></ul>
+        <h4>A bright spot</h4><p>One circle used a cup of tea and sugar to explain osmosis. Others tried it the next day.</p>
+        <h4>Try this week</h4><p>Ask learners to explain an idea using something on their desk.</p>`)
+      :page(`<div class="pdfh">Weekly digest · 18 – 24 Jan</div><div class="cap">For ${esc(pv?.name||'Ruth Okot')} · ${esc(g)} and 2 other circles</div>
+        <h4>Activity</h4><table class="pdft"><tr><th>Circle</th><th>Posts</th><th>Active teachers</th></tr><tr><td>Tororo · Biology S2</td><td>18</td><td>6 of 7</td></tr><tr><td>Tororo · Chemistry S3</td><td>11</td><td>5 of 6</td></tr><tr><td>Tororo · Physics S1</td><td>4</td><td>3 of 7</td></tr></table>
+        <h4>Themes</h4><ul><li>Practical work with few materials</li><li>Large classes and group work</li></ul>
+        <h4>Worth a follow-up</h4><p>Tororo · Physics S1 has been quiet since Tuesday.</p>`);
+    return mwrap('Sample PDF',`<div class="alert info">${I('info')}<div><b>Example only.</b> The real PDF is made from each week’s group activity.</div></div><div class="pdfview">${body}</div>`,btnP('CLOSE','closeModal'),720)}
   case 'a-delprog': return mwrap(`Delete ${esc(progName())}?`,`<p>Its groups, people, messages and files are deleted, and its WhatsApp groups are removed for everyone. You can’t undo this.</p>`,btnF('CANCEL','closeModal')+`<button class="btn primary" style="background:var(--error)" data-act="doDelProg">DELETE PROGRAM</button>`);
   case 'a-launch': return mwrap(`Launch ${esc(progName())}?`,`<p>Nectar sends each group’s invite link to its teachers on WhatsApp. Trainers get their alerts and digests. The first prompt goes out on Mon 18 Jan at 08:00 EAT.</p>
       ${a.groups.some(g=>!g.trainer)?`<div class="alert warning">${I('warn')}<div>${plural(a.groups.filter(g=>!g.trainer).length,'group')} ${a.groups.filter(g=>!g.trainer).length===1?'has':'have'} no trainer. They’ll still launch, without digests or alerts.</div></div>`:''}`,btnF('CANCEL','closeModal')+btnP('LAUNCH PROGRAM','doLaunch'));
@@ -1677,6 +1694,7 @@ Object.assign(A,{
     if(st==='paused'&&!el.dataset.open){if(id==='checkin')S.ad.checkinStatus='approved';const t=S.ad.templates.find(x=>x.id===id);if(t)t.status='approved';snack('Weekly check-in resumed. It sends on Sun 24 Jan at 18:00 EAT.');render();return}
     if(id&&id.startsWith('s:')){openPlan(id.slice(2));return}if(id==='plan'){openPlan('weekly');return}openEditor(id,{sent:st==='sent'})},
   newTpl(){S.ad.md={kind:'Prompt'};openModal('a-newtype')},
+  openSamplePdf(){openModal('a-pdf')},
   doNewType(){const k=S.ad.md.kind;S.modal=null;if(k==='Prompt'){openPlan(null);return}openEditor(null,{kind:k})},
   openTpl(el){S.ad.menu=null;const id=el.dataset.id;if(id.startsWith('s:')){openPlan(id.slice(2));return}if(id==='plan'||(id==='weekly'&&planS())){openPlan('weekly');return}openEditor(id)},
   delSeries(el){const a=AD();const i=a.series.findIndex(x=>x.id===el.dataset.id);const x=a.series.splice(i,1)[0];S.ad.menu=null;snack(`${x.name} deleted`,()=>a.series.splice(i,0,x));render()},
