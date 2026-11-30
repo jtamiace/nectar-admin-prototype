@@ -201,6 +201,10 @@ table.sect{scroll-margin-top:124px}
 .sidenav hr{border:0;border-top:1px solid #e0e0e0;margin:12px 0}
 .pweek textarea{overflow:hidden;resize:none!important}
 .half{max-width:calc(50% - 8px)}
+.prelaunch{border:1px solid #e0e0e0;border-radius:4px;margin-bottom:24px}
+.plhead{display:flex;align-items:center;gap:16px;padding:12px 20px}
+.plrow{display:flex;align-items:center;gap:16px;padding:12px 20px;border-top:1px solid #e0e0e0}
+.plicon{display:inline-flex;color:#9e9e9e}.plicon.ok{color:#008038}
 .field.disabled{opacity:.6}.field.disabled input{cursor:not-allowed}
 .pdfcard:hover{background:#e8e8e8!important}
 .pdfview{background:#e0e0e0;border-radius:4px;padding:20px;max-height:55vh;overflow:auto}
@@ -933,7 +937,7 @@ Object.assign(P,{
  arrowL:'M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z',arrowR:'M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z',
  calendar:'M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 002 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11zM7 11h5v5H7z',
  refresh:'M17.65 6.35A7.958 7.958 0 0012 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0112 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z',
- chevL:'M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z', chevR:'M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z', logout:'M10.09 15.59L11.5 17l5-5-5-5-1.41 1.41L12.67 11H3v2h9.67l-2.58 2.59zM19 3H5a2 2 0 00-2 2v4h2V5h14v14H5v-4H3v4a2 2 0 002 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z', chevU:'M12 8l-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14z', chevD:'M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z', drag:'M11 18c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2 2 .9 2 2zm-2-8c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0-6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm6 4c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z',
+ chevL:'M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z', chevR:'M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z', logout:'M10.09 15.59L11.5 17l5-5-5-5-1.41 1.41L12.67 11H3v2h9.67l-2.58 2.59zM19 3H5a2 2 0 00-2 2v4h2V5h14v14H5v-4H3v4a2 2 0 002 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z', circle:'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z', checkCircle:'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z', chevU:'M12 8l-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14z', chevD:'M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z', drag:'M11 18c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2 2 .9 2 2zm-2-8c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0-6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm6 4c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z',
  person:'M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'
 });
 const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
@@ -1064,6 +1068,8 @@ function aGo(tab,extra={}){S.ad.tab=tab;S.ad.menu=null;Object.assign(S.ad,extra)
 /* ---------------- schedule data ---------------- */
 function userItems(off){
   const mon=addDays(START,off*7);const out=[];
+  if(off>=0)for(const t of S.ad.templates){if(!t.scheduled)continue;if(t.every==='Every 2 weeks'&&off%2)continue;const di=PDAYS.indexOf(t.day||'Monday');
+    out.push({tz:tzAbbr(t.tz||'Africa/Kampala'),day:di,time:t.time||'08:00',title:t.name,desc:'',type:'Automatic',author:'Nectar',rec:t.id==='digest'?`${AD().trainers.length} trainers`:`${AD().groups.length} groups`,to:t.id==='digest'?'Trainer':'All groups',status:'scheduled',tpl:t.id})}
   for(const t of S.ad.templates){if(!t.userMade||!t.date||t.status==='draft')continue;const d0=new Date(t.date.replace(/^\w+ /,''));
     for(let i=0;i<7;i++){const d=addDays(mon,i);const diff=Math.round((d-d0)/864e5);
       const hit=diff===0||(diff>0&&t.repeat==='Weekly'&&diff%7===0)||(diff>0&&t.repeat==='Every 2 weeks'&&diff%14===0);
@@ -1102,7 +1108,7 @@ function sampleItems(off){
 }
 const dispStatus=st=>(!L()&&st==='sent')?'scheduled':st==='approved'?'scheduled':st;
 const actLabel=it=>{const s=dispStatus(it.status);return s==='rejected'?'FIX':s==='paused'?'RESUME':''};
-function itemStatus(it){if(it.tpl==='checkin')return S.ad.checkinStatus||it.status;const t=S.ad.templates.find(x=>x.id===it.tpl);if(t&&it.status!=='sent'&&['pending','rejected'].includes(t.status))return t.status;return it.status}
+function itemStatus(it){if(it.tpl==='checkin')return S.ad.checkinStatus||it.status;const t=S.ad.templates.find(x=>x.id===it.tpl);if(t&&it.status!=='sent'&&!t.scheduled&&['pending','rejected'].includes(t.status))return t.status;return it.status}
 function weekTable(off,{sentTo=false}={}){
   const items=weekItems(off).map(it=>it.note?it:{...it,status:itemStatus(it)});const mon=addDays(START,off*7);
   const rows=[];
@@ -1162,12 +1168,21 @@ function scrHome(){
 }
 
 /* ---------------- schedule ---------------- */
+function preLaunch(){const a=AD();const ps=planS();const pDone=!!ps&&ps.weeks.some(w=>w.status==='scheduled');
+  const tg=a.templates.find(t=>t.id==='across'),tt=a.templates.find(t=>t.id==='digest');
+  const dsub=t=>`${t.every||'Every week'} · ${t.day||'Monday'}s ${t.time||'08:00'}`;
+  const items=[{t:'Schedule weekly prompts',done:pDone,sub:pDone?`${plural(ps.weeks.length,'prompt')} · ${ps.day}s ${ps.time}`:`Nectar drafted ${plural(ps?ps.weeks.length:0,'prompt')}`,act:'data-act="openPlan" data-id="weekly"',show:!!ps},
+    {t:'Schedule Weekly digest - For groups',done:!!tg?.scheduled,sub:tg?.scheduled?dsub(tg):'Not scheduled',act:'data-act="plOpenTpl" data-id="across"',show:!!tg},
+    {t:'Schedule Weekly digest - Trainers',done:!!tt?.scheduled,sub:tt?.scheduled?dsub(tt):'Not scheduled',act:'data-act="plOpenTpl" data-id="digest"',show:!!tt}].filter(i=>i.show);
+  const n=items.filter(i=>i.done).length,N=items.length;
+  return `<section class="prelaunch" aria-label="Before you launch"><div class="plhead"><h2 class="h5" style="flex:1;margin:0">Before you launch</h2><span class="cap">${n} of ${N} complete</span><button class="btn primary" data-act="askLaunch" ${n===N?'':'disabled'}>LAUNCH PROGRAM</button></div>
+    ${items.map(i=>`<div class="plrow"><span class="plicon ${i.done?'ok':''}" aria-label="${i.done?'Complete':'Not complete'}">${I(i.done?'checkCircle':'circle')}</span><div style="flex:1"><div style="font-weight:600">${i.t}</div><div class="cap">${esc(i.sub)}</div></div>${i.done?`<button class="btn flat" ${i.act}>EDIT</button>`:`<button class="btn secondary" ${i.act}>SCHEDULE</button>`}</div>`).join('')}</section>`}
 function scrSchedule(){
   const a=AD();const sub=a.stab||'cal';
   let body;
-  if(sub==='cal') body=a.emptySched&&!hasScheduled()?`<div class="empty" style="padding:56px 0">${I('clock')}<div class="h5">Nothing scheduled yet</div>${planS()?.weeks.length?`<div class="ann">Nectar drafted ${plural(planS().weeks.length,'prompt')}.</div>`:''}<div class="row" style="gap:12px;margin-top:4px">${planS()?'<button class="btn primary" data-act="openPlan">REVIEW PROMPTS</button><button class="btn secondary" data-act="newTpl">NEW MESSAGE</button>':'<button class="btn primary" data-act="newTpl">NEW MESSAGE</button>'}</div></div>`:`${weekNav()}${weekTable(a.week)}`;
+  if(sub==='cal') body=`${L()?'':preLaunch()}${weekNav()}${weekTable(a.week)}`;
   else body=templatesTable();
-  return ashell('schedule',`<div class="apage"><div class="ahead"><h1 class="h3" style="font-size:24px">Schedule</h1>${L()?'':'<button class="btn secondary" data-act="askLaunch">LAUNCH PROGRAM</button>'}<button class="btn primary" data-act="newTpl">NEW MESSAGE</button></div>
+  return ashell('schedule',`<div class="apage"><div class="ahead"><h1 class="h3" style="font-size:24px">Schedule</h1><button class="btn ${L()?'primary':'secondary'}" data-act="newTpl">NEW MESSAGE</button></div>
     <div class="subtabs"><button class="subtab ${sub==='cal'?'on':''}" data-act="stab" data-s="cal">Calendar</button><button class="subtab ${sub==='tpl'?'on':''}" data-act="stab" data-s="tpl">Messages</button></div>${body}</div>`);
 }
 function seriesNext(x){const k=x.weeks.findIndex(w=>w.status==='scheduled');return k<0?null:planDate(x,k+1)}
@@ -1294,7 +1309,7 @@ function openEditor(id,opts={}){
   const e=t?{isNew:false,id:t.id,kind:t.type,name:t.name,status:t.status,trigger:!!t.trigger,triggerLabel:t.triggerLabel,triggerVal:t.triggerVal||'2 weeks',
       date:t.date||(t.sched?t.sched.split(' · ')[0]+' 2027':'Mon 8 Feb 2027'),time:t.time||(t.sched?t.sched.split(' · ')[1].replace(' EAT',''):'08:00'),repeat:t.repeat||(t.freq==='Once'?'Does not repeat':'Weekly'),day:t.day||'Thursday',every:t.every||'Every week',
       recMode:t.recMode||{Groups:'allGroups',Trainers:'allTrainers',Teachers:'fixed'}[t.rec]||'allGroups',recFixed:t.rec==='Teachers'?'Teachers who haven’t joined':'',recDistrict:t.recDistrict||'',recGroups:t.recGroups||[],recTrainers:t.recTrainers||[],
-      tz:t.tz||'Africa/Kampala',headerType:t.media?'media':'text',header:norm(deep(t.header||[])),body:norm(deep(t.body||[''])),footer:t.footer||'',media:t.media?deep(t.media):{state:'empty'},reason:t.reason,sent:opts.sent}
+      pre:!!opts.pre,wasScheduled:!!t.scheduled,tz:t.tz||'Africa/Kampala',headerType:t.media?'media':'text',header:norm(deep(t.header||[])),body:norm(deep(t.body||[''])),footer:t.footer||'',media:t.media?deep(t.media):{state:'empty'},reason:t.reason,sent:opts.sent}
     :{isNew:true,tz:'Africa/Kampala',kind:opts.kind||'Prompt',name:'',status:'draft',date:'Mon 8 Feb 2027',time:'08:00',repeat:opts.kind==='Announcement'?'Does not repeat':'Weekly',recMode:'allGroups',recDistrict:'',recGroups:[],recTrainers:[],headerType:'text',header:norm([]),body:norm([]),footer:'',media:{state:'empty'}};
   S.ad.ed=e;S.ad.vm=null;S.ad.lastVar=null;S.ad.vq='';S.ad.edErr={};S.screen='tpl';window.scrollTo(0,0);render();
 }
@@ -1386,6 +1401,7 @@ function scrTpl(){
       <div>${field('ed-footer','Footer (optional)',e.footer,{model:'ad.ed.footer'})}<div class="counter"><span></span><span>${e.footer.length} / 60</span></div></div>
     </div>
     <div style="position:sticky;top:80px"><div class="h5" style="margin-bottom:8px">Preview</div>${pvPicker(e)}<div id="tplpreview">${previewHtml()}</div></div></div></div>`;
+  if(e.pre&&auto)return ashell('schedule',inner)+`<div class="bottombar"><span class="spacer"></span><button class="btn flat" style="color:#000" data-act="edCancel">CANCEL</button><button class="btn primary" data-act="edSchedule">${e.wasScheduled?'SAVE':'SCHEDULE'}</button></div><div style="height:72px"></div>`;
   return ashell('schedule',inner)+`<div class="bottombar"><span class="ann">${left}</span><span class="spacer"></span>
      <button class="btn flat" style="color:#000" data-act="edCancel">CANCEL</button><button class="btn flat" style="color:#000" data-act="edDraft">SAVE DRAFT</button>
      <button class="btn primary" data-act="edSubmit">${e.status==='rejected'?'RESUBMIT FOR REVIEW':'SUBMIT FOR REVIEW'}</button></div><div style="height:72px"></div>`;
@@ -1716,6 +1732,9 @@ Object.assign(A,{
   mediaBig(){S.ad.ed.media={state:'big'};render()},
   mediaRm(){S.ad.ed.media={state:'empty'};render()},
   edCancel(){S.screen='admin';S.ad.tab='schedule';render()},
+  plOpenTpl(el){openEditor(el.dataset.id,{pre:true})},
+  edSchedule(){const e=S.ad.ed;const t=AD().templates.find(x=>x.id===e.id);const was=t.scheduled;Object.assign(t,{scheduled:true,every:e.every,day:e.day,time:e.time,tz:e.tz,freq:e.every==='Every 2 weeks'?'Every 2 weeks':'Every week'});
+    const di=PDAYS.indexOf(e.day);t.sched=`${fmtDay(addDays(START,di))} · ${e.time} ${tzAbbr(e.tz)}`;S.screen='admin';S.ad.tab='schedule';S.ad.stab='cal';S.ad.week=0;snack(was?'Changes saved':`${t.name} scheduled`);render()},
   edDraft(){saveTpl('draft')},
   edSubmit(){saveTpl('pending')},
   // groups
