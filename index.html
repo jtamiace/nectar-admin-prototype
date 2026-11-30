@@ -200,6 +200,7 @@ table.sect{scroll-margin-top:124px}
 .snsub.on{color:#4368f5;font-weight:600}
 .sidenav hr{border:0;border-top:1px solid #e0e0e0;margin:12px 0}
 .pweek textarea{overflow:hidden;resize:none!important}
+.pmeta{display:flex;align-items:center;gap:8px;margin:6px 0 0 28px}.pmeta .chip{font-size:12px}.draghandle.off{opacity:.3;cursor:default}.pweek.sent textarea{color:#757575}
 .half{max-width:calc(50% - 8px)}
 .prelaunch{border:1px solid #e0e0e0;border-radius:4px;margin-bottom:24px}
 .plhead{display:flex;align-items:center;gap:16px;padding:12px 20px}
@@ -1237,7 +1238,7 @@ document.addEventListener('click',e=>{if(S.ad&&S.ad.dp&&!e.target.closest('.dpwr
 /* ---------------- weekly prompts plan ---------------- */
 document.addEventListener('dragstart',e=>{const h=e.target.closest&&e.target.closest('.draghandle');if(!h||!S.ad?.pe)return;S.ad.pdrag=+h.dataset.pi;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',h.dataset.pi);const row=h.closest('.pweek');if(row){e.dataTransfer.setDragImage(row,20,20);setTimeout(()=>row.classList.add('dragging'),0)}});
 document.addEventListener('dragover',e=>{const row=e.target.closest&&e.target.closest('.pweek');if(row&&S.ad?.pdrag!=null){e.preventDefault();document.querySelectorAll('.pweek.dropb,.pweek.dropa').forEach(x=>x.classList.remove('dropb','dropa'));const r=row.getBoundingClientRect();row.classList.add(e.clientY<r.top+r.height/2?'dropb':'dropa')}});
-document.addEventListener('drop',e=>{const row=e.target.closest&&e.target.closest('.pweek');if(!row||S.ad?.pdrag==null)return;e.preventDefault();const from=S.ad.pdrag;let to=+row.dataset.pi;const r=row.getBoundingClientRect();if(e.clientY>=r.top+r.height/2)to++;if(to>from)to--;S.ad.pdrag=null;if(to!==from)planReorder(S.ad.pe,from,to);render()});
+document.addEventListener('drop',e=>{const row=e.target.closest&&e.target.closest('.pweek');if(!row||S.ad?.pdrag==null)return;e.preventDefault();const from=S.ad.pdrag;let to=+row.dataset.pi;const ls=S.ad.pe.weeks.reduce((m,w,k)=>w.status==='sent'?k:m,-1);const r=row.getBoundingClientRect();if(e.clientY>=r.top+r.height/2)to++;if(to>from)to--;if(to<=ls)to=ls+1;S.ad.pdrag=null;if(to!==from)planReorder(S.ad.pe,from,to);render()});
 document.addEventListener('dragend',()=>{if(S.ad&&S.ad.pdrag!=null){S.ad.pdrag=null;render()}});
 function openPlan(id){const a=AD();const x=id&&(a.series||[]).find(y=>y.id===id);S.ad.pe=x?deep(x):{id:nid('s'),isNew:true,name:'',author:'Admin',created:'20 Jan 2027',day:'Monday',time:'08:00',tz:'Africa/Kampala',rec:'all',weeks:[{n:1,q:'',src:'admin',status:'draft'}]};S.ad.pe.sel=0;S.ad.peErr={};S.screen='plan';window.scrollTo(0,0);render()}
 function saveSeries(pe){const a=AD();const x=deep(pe);delete x.sel;delete x.isNew;x.name=x.name.trim();a.series=a.series||[];const i=a.series.findIndex(y=>y.id===x.id);if(i<0)a.series.push(x);else a.series[i]=x;S.ad.pe=null;S.screen='admin';S.ad.tab='schedule';return x}
@@ -1248,11 +1249,14 @@ function planPreview(){const pe=S.ad.pe;const w=pe.weeks[pe.sel]||pe.weeks[0];co
   return `<div class="preview"><div class="bubble">Hi ${esc(g)}! This week’s question: ${w&&w.q?esc(w.q):'<span class="ann">…</span>'} Share a bright spot here, or reply REFLECT to think it through privately.</div></div>`}
 function scrPlan(){
   const pe=S.ad.pe,a=AD();const err=S.ad.peErr||{};
-  const N=pe.weeks.length;const rows=pe.weeks.map((w,i)=>`<div class="pweek" data-pi="${i}" style="padding:6px 0"><div class="row" style="gap:8px;align-items:center">
-    <span class="draghandle" draggable="true" data-pi="${i}" title="Drag to reorder">${I('drag','sm')}</span>
-    <div class="field ${err[i]?'error':''}" style="flex:1;padding-top:0;min-height:0"><textarea id="pq-${i}" rows="1" aria-label="Prompt ${i+1}" placeholder="Write a question" data-model="ad.pe.weeks.${i}.q" data-pq="${i}" style="font:inherit;font-size:15px;border:0;background:transparent;width:100%;resize:vertical;outline:none;padding:12px 0 10px">${esc(w.q)}</textarea></div>
-    <button class="iconbtn" title="Move up" aria-label="Move prompt ${i+1} up" data-act="planMove" data-i="${i}" data-d="-1" ${i===0?'disabled':''}>${I('chevU','sm')}</button><button class="iconbtn" title="Move down" aria-label="Move prompt ${i+1} down" data-act="planMove" data-i="${i}" data-d="1" ${i===N-1?'disabled':''}>${I('chevD','sm')}</button><button class="iconbtn" title="Draft another" aria-label="Draft another prompt" data-act="planRedraft" data-i="${i}">${I('refresh','sm')}</button><button class="iconbtn" title="Remove" aria-label="Remove prompt ${i+1}" data-act="planRm" data-i="${i}">${I('del','sm')}</button></div>
-    ${err[i]?`<div class="errtext" style="margin-left:28px">${err[i]}</div>`:''}</div>`).join('');
+  const N=pe.weeks.length;const lastSent=pe.weeks.reduce((m,w,k)=>w.status==='sent'?k:m,-1);
+  const rows=pe.weeks.map((w,i)=>{const sent=w.status==='sent';const lock=sent;const st=sent?'sent':w.status==='scheduled'?'scheduled':'draft';const d=planDate(pe,i+1);
+    return `<div class="pweek ${sent?'sent':''}" data-pi="${i}" style="padding:6px 0"><div class="row" style="gap:8px;align-items:center">
+    <span class="draghandle ${lock?'off':''}" ${lock?'':'draggable="true"'} data-pi="${i}" title="${lock?'Sent prompts can’t move':'Drag to reorder'}">${I('drag','sm')}</span>
+    <div class="field ${err[i]?'error':''} ${sent?'disabled':''}" style="flex:1;padding-top:0;min-height:0"><textarea id="pq-${i}" rows="1" aria-label="Prompt ${i+1}" placeholder="Write a question" data-model="ad.pe.weeks.${i}.q" data-pq="${i}" ${sent?'disabled':''} style="font:inherit;font-size:15px;border:0;background:transparent;width:100%;resize:vertical;outline:none;padding:12px 0 10px">${esc(w.q)}</textarea></div>
+    <button class="iconbtn" title="Move up" aria-label="Move prompt ${i+1} up" data-act="planMove" data-i="${i}" data-d="-1" ${lock||i===0||i-1<=lastSent?'disabled':''}>${I('chevU','sm')}</button><button class="iconbtn" title="Move down" aria-label="Move prompt ${i+1} down" data-act="planMove" data-i="${i}" data-d="1" ${lock||i===N-1?'disabled':''}>${I('chevD','sm')}</button><button class="iconbtn" title="Draft another" aria-label="Draft another prompt" data-act="planRedraft" data-i="${i}" ${lock?'disabled':''}>${I('refresh','sm')}</button><button class="iconbtn" title="Remove" aria-label="Remove prompt ${i+1}" data-act="planRm" data-i="${i}" ${lock?'disabled':''}>${I('del','sm')}</button></div>
+    <div class="pmeta">${chip(st)}<span class="cap">${fmtDay(d)}</span></div>
+    ${err[i]?`<div class="errtext" style="margin-left:28px">${err[i]}</div>`:''}</div>`}).join('');
   const recOpts=[{v:'all',t:`All groups (${a.groups.length})`},...DISTRICTS.filter(d=>a.groups.some(g=>g.district===d)).map(d=>({v:d,t:`${d} groups (${a.groups.filter(g=>g.district===d).length})`}))];
   const inner=`<div class="apage" style="max-width:1300px">
     <h1 class="h3" style="font-size:24px">${pe.isNew?'New prompt':esc(pe.name||'Prompts')}</h1>
