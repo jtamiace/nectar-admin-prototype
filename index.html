@@ -93,7 +93,7 @@ th{font-weight:400;color:var(--annotation);text-align:left;padding:10px 12px;bor
 td{padding:10px 12px;border-bottom:1px solid var(--fine);vertical-align:middle}
 tr.sel td{background:var(--blue50)}
 .sorth{background:none;border:0;font:inherit;color:var(--annotation);cursor:pointer;display:inline-flex;align-items:center;gap:2px;padding:0}
-.sorth.on{color:#4368f5}.sorth{gap:6px}.sorti{flex:none}
+.sorth.on{color:#4368f5}.sorth{gap:6px;line-height:20px;font-weight:inherit}.sorti{flex:none;display:block;fill:currentColor}
 input[type=checkbox],input[type=radio]{accent-color:var(--primary);width:18px;height:18px;margin:0;cursor:pointer}
 .chk{display:inline-flex;gap:8px;align-items:center;cursor:pointer}
 
@@ -962,7 +962,7 @@ const BOT='<span class="bot">BOT</span>';
 const more=(id,items,up)=>`<span class="menuwrap" style="display:inline-block"><button class="morebtn" data-act="amenu" data-id="${id}" aria-label="More options">${I('more','sm')}</button>${S.ad.menu===id?`<div class="amenu ${up?'up':''}">${items}</div>`:''}</span>`;
 const mi=(label,act,data='',{dis,danger}={})=>`<button data-act="${act}" ${data} ${dis?'disabled':''} class="${danger?'danger':''}">${label}</button>`;
 const selF=(id,label,val,opts,model)=>selectField(id,label,val,opts.map(o=>typeof o==='string'?{v:o,t:o}:o),{model});
-const SORTSVG={def:'<svg class="sorti" width="10" height="14" viewBox="0 0 10 14" aria-hidden="true"><path d="M5 1L9 6H1z" fill="#333"/><path d="M5 13L1 8h8z" fill="#333"/></svg>',asc:'<svg class="sorti" width="10" height="14" viewBox="0 0 10 14" aria-hidden="true"><path d="M5 4L9 9H1z" fill="#4368f5"/></svg>',desc:'<svg class="sorti" width="10" height="14" viewBox="0 0 10 14" aria-hidden="true"><path d="M5 10L1 5h8z" fill="#4368f5"/></svg>'};
+const SORTSVG={def:'<svg class="sorti" width="10" height="14" viewBox="0 0 10 14" aria-hidden="true"><path d="M5 1L9 6H1z"/><path d="M5 13L1 8h8z"/></svg>',asc:'<svg class="sorti" width="10" height="14" viewBox="0 0 10 14" aria-hidden="true"><path d="M5 4L9 9H1z"/></svg>',desc:'<svg class="sorti" width="10" height="14" viewBox="0 0 10 14" aria-hidden="true"><path d="M5 10L1 5h8z"/></svg>'};
 const sortH=(scope,k,label)=>{const s=S.ad.sort[scope]||{};const on=s.k===k;return `<button class="sorth ${on?'on':''}" data-act="asort" data-scope="${scope}" data-k="${k}" aria-sort="${on?(s.d>0?'ascending':'descending'):'none'}">${label}${SORTSVG[on?(s.d>0?'asc':'desc'):'def']}</button>`};
 function sortBy(scope,arr,getters){const s=S.ad.sort[scope];if(!s||!getters[s.k])return arr;const g=getters[s.k];
   return [...arr].sort((a,b)=>{const x=g(a),y=g(b);const r=(x==null)-(y==null)||(typeof x==='number'?x-y:String(x).localeCompare(String(y)));return r*s.d})}
