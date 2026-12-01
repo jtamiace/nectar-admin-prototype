@@ -93,7 +93,7 @@ th{font-weight:400;color:var(--annotation);text-align:left;padding:10px 12px;bor
 td{padding:10px 12px;border-bottom:1px solid var(--fine);vertical-align:middle}
 tr.sel td{background:var(--blue50)}
 .sorth{background:none;border:0;font:inherit;color:var(--annotation);cursor:pointer;display:inline-flex;align-items:center;gap:2px;padding:0}
-.sorth.on{color:var(--text)}
+.sorth.on{color:#4368f5}.sorth{gap:6px}.sorti{flex:none}
 input[type=checkbox],input[type=radio]{accent-color:var(--primary);width:18px;height:18px;margin:0;cursor:pointer}
 .chk{display:inline-flex;gap:8px;align-items:center;cursor:pointer}
 
@@ -938,7 +938,7 @@ Object.assign(P,{
  arrowL:'M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z',arrowR:'M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z',
  calendar:'M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 002 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11zM7 11h5v5H7z',
  refresh:'M17.65 6.35A7.958 7.958 0 0012 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0112 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z',
- chevL:'M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z', chevR:'M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z', logout:'M10.09 15.59L11.5 17l5-5-5-5-1.41 1.41L12.67 11H3v2h9.67l-2.58 2.59zM19 3H5a2 2 0 00-2 2v4h2V5h14v14H5v-4H3v4a2 2 0 002 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z', circle:'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z', checkCircle:'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z', chevU:'M12 8l-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14z', chevD:'M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z', drag:'M11 18c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2 2 .9 2 2zm-2-8c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0-6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm6 4c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z',
+ chevL:'M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z', chevR:'M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z', logout:'M10.09 15.59L11.5 17l5-5-5-5-1.41 1.41L12.67 11H3v2h9.67l-2.58 2.59zM19 3H5a2 2 0 00-2 2v4h2V5h14v14H5v-4H3v4a2 2 0 002 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z', circle:'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z', checkCircle:'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z', play:'M8 5v14l11-7z', chevU:'M12 8l-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14z', chevD:'M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z', drag:'M11 18c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2 2 .9 2 2zm-2-8c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0-6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm6 4c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z',
  person:'M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'
 });
 const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
@@ -962,7 +962,8 @@ const BOT='<span class="bot">BOT</span>';
 const more=(id,items,up)=>`<span class="menuwrap" style="display:inline-block"><button class="morebtn" data-act="amenu" data-id="${id}" aria-label="More options">${I('more','sm')}</button>${S.ad.menu===id?`<div class="amenu ${up?'up':''}">${items}</div>`:''}</span>`;
 const mi=(label,act,data='',{dis,danger}={})=>`<button data-act="${act}" ${data} ${dis?'disabled':''} class="${danger?'danger':''}">${label}</button>`;
 const selF=(id,label,val,opts,model)=>selectField(id,label,val,opts.map(o=>typeof o==='string'?{v:o,t:o}:o),{model});
-const sortH=(scope,k,label)=>{const s=S.ad.sort[scope]||{};return `<button class="sorth ${s.k===k?'on':''}" data-act="asort" data-scope="${scope}" data-k="${k}">${label}${I(s.k===k?(s.d>0?'up':'caret'):'sort','sm')}</button>`};
+const SORTSVG={def:'<svg class="sorti" width="10" height="14" viewBox="0 0 10 14" aria-hidden="true"><path d="M5 1L9 6H1z" fill="#333"/><path d="M5 13L1 8h8z" fill="#333"/></svg>',asc:'<svg class="sorti" width="10" height="14" viewBox="0 0 10 14" aria-hidden="true"><path d="M5 4L9 9H1z" fill="#4368f5"/></svg>',desc:'<svg class="sorti" width="10" height="14" viewBox="0 0 10 14" aria-hidden="true"><path d="M5 10L1 5h8z" fill="#4368f5"/></svg>'};
+const sortH=(scope,k,label)=>{const s=S.ad.sort[scope]||{};const on=s.k===k;return `<button class="sorth ${on?'on':''}" data-act="asort" data-scope="${scope}" data-k="${k}" aria-sort="${on?(s.d>0?'ascending':'descending'):'none'}">${label}${SORTSVG[on?(s.d>0?'asc':'desc'):'def']}</button>`};
 function sortBy(scope,arr,getters){const s=S.ad.sort[scope];if(!s||!getters[s.k])return arr;const g=getters[s.k];
   return [...arr].sort((a,b)=>{const x=g(a),y=g(b);const r=(x==null)-(y==null)||(typeof x==='number'?x-y:String(x).localeCompare(String(y)));return r*s.d})}
 const L=()=>S.ad.launched;
@@ -991,7 +992,7 @@ function seedAdmin(){
   [['Betty Akello','156','Nkoma Secondary School','Biology'],['Charles Ochieng','166','Kamuge High School','Maths'],['Isaac Omoding','163','Nkoma Secondary School','Maths']].forEach(([name,num,school,subjects])=>teachers.push({id:nid('p'),name,phone:'+256 772 ••• '+num,district:'Busia',school,subjects,role:'teacher',group:null,wa:'notinv',last:null}));
   const sq=['What is one thing you tried this week because of something a colleague shared?','Describe a question a learner asked that made you think.','What did you change in a lesson after it didn’t go as planned?'];
   const series=[{id:'weekly',name:'Weekly prompts',sample:true,author:'Kenneth Oroma',created:'5 Jan 2027',day:'Monday',time:'08:00',tz:'Africa/Kampala',rec:'all',weeks:[{n:1,q:PROMPT_POOL[0],src:'admin',status:'sent'},...sq.map((q,i)=>({n:i+2,q,src:'admin',status:'scheduled'}))]}];
-  return {launched:true,tab:'schedule',stab:'cal',sort:{tpl:{k:'sched',d:1}},menu:null,q:{},f:{},week:0,series,cal:false,calMonth:0,range:'7',
+  return {launched:true,tab:'schedule',stab:'cal',sort:{tpl:{k:'sched',d:1},gf:{k:'date',d:-1}},menu:null,q:{},f:{},week:0,series,cal:false,calMonth:0,range:'7',
     trainers,groups,teachers,templates:seedTemplates(),files:seedFiles(),bannerU:true,bannerG:true,sel:new Set(),gtab:'conv',group:null,shown:25};
 }
 const AUTO_PREGEN=['invite','joinrem','reflect','privacy','ontopic','quiet','nudge','across','digest','weekly'];
@@ -1482,6 +1483,12 @@ function scrGroup(){
     body=`<div class="trainercard"><div style="flex:1"><div class="cap" style="text-transform:uppercase">Trainer</div>${t?`<div style="font-weight:600">${esc(t.name)}</div><div class="cap">${esc(t.phone)} · Not in the group chat. Gets this group’s digest and alerts.</div>`:`<div class="row" style="gap:4px"><span class="warnicon">${I('warn','sm')}</span>No trainer yet</div>`}</div>
       <button class="btn flat" style="color:#000" data-act="askTrainer" data-id="${g.id}">${t?'CHANGE TRAINER':'ADD TRAINER'}</button></div>
       <table class="atable"><thead><tr><th>Name</th><th>School</th><th>Subjects</th><th>WhatsApp</th><th>Last posted</th><th style="width:56px"></th></tr></thead><tbody>${rows||'<tr><td colspan="6" class="ann" style="padding:24px;text-align:center">No teachers in this group yet</td></tr>'}</tbody></table>`;
+  } else if(tab==='files'){
+    const fl=groupFiles(g);let list=sortBy('gf',fl,{name:x=>x.name,author:x=>x.author,date:x=>x.ts,size:x=>x.bytes});
+    const rows=list.map(x=>`<tr><td><div class="row" style="gap:12px"><span class="pdf" style="background:${FKIND[x.kind]}">${x.kind}</span><b>${esc(x.name)}</b></div></td><td>${esc(x.author)}${x.author==='Nectar'?BOT:''}</td><td>${x.date}</td><td>${x.size}</td>
+      <td style="text-align:right;white-space:nowrap"><button class="btn flat" data-act="viewFile" data-g="${g.id}" data-n="${esc(x.name)}">VIEW</button><button class="btn flat" data-act="dlFile" data-n="${esc(x.name)}">DOWNLOAD</button></td></tr>`).join('');
+    body=list.length?`<table class="atable"><colgroup><col><col style="width:200px"><col style="width:150px"><col style="width:120px"><col style="width:220px"></colgroup><thead><tr><th>${sortH('gf','name','Name')}</th><th>${sortH('gf','author','Author')}</th><th>${sortH('gf','date','Date shared')}</th><th>${sortH('gf','size','Size')}</th><th></th></tr></thead><tbody>${rows}</tbody></table>`
+      :`<div class="empty" style="padding:48px 0">${I('doc')}<div class="h5">No files yet</div></div>`;
   } else {
     body=`${weekNav()}<p class="cap" style="margin:-4px 0 12px">Showing messages this group receives, and messages sent to its trainer about it.</p>${weekTable(a.week,{sentTo:true})}`;
   }
@@ -1490,9 +1497,13 @@ function scrGroup(){
     <div class="ahead"><h1 class="h3" style="font-size:24px">${esc(g.name)}</h1>${(()=>{const full=m.length>=MAX;const tip=full?'Group full':!L()?'Invite links are created when you launch the program':'';
       return `<span class="tip" ${tip?`data-tip="${tip}"`:''}><button class="btn secondary" data-act="copyLink" ${tip?'disabled':''}>COPY INVITE LINK</button></span>`})()}
       <span class="menuwrap"><button class="morebtn" data-act="amenu" data-id="ghead">${I('more','sm')}</button>${hm}</span></div>
-    <div class="subtabs">${[['conv','Conversation'],['members','Members'],['sched','Schedule']].map(([k,l])=>`<button class="subtab ${tab===k?'on':''}" data-act="gtab" data-t="${k}">${l}</button>`).join('')}</div>${body}</div>`);
+    <div class="subtabs">${[['conv','Conversation'],['members','Members'],['sched','Schedule'],['files','Files']].map(([k,l])=>`<button class="subtab ${tab===k?'on':''}" data-act="gtab" data-t="${k}">${l}</button>`).join('')}</div>${body}</div>`);
 }
 
+const FKIND={PDF:'#e53935',JPG:'#5c8ee6',DOC:'#2b6cd9',OGG:'#7b1fa2'};
+function groupFiles(g){if(!L())return [];const m=gMembers(g.id).map(t=>t.name);const p=i=>m[i%Math.max(1,m.length)]||'A teacher';
+  return [['Voice note – practical tips.ogg',p(4),'21 Jan 2027','820 KB',820,'OGG'],['Weekly digest – 18–31 Jan.pdf','Nectar','20 Jan 2027','140 KB',140,'PDF'],['Group work rubric.docx',p(2),'20 Jan 2027','56 KB',56,'DOC'],['S2 practical worksheet.pdf',p(1),'19 Jan 2027','340 KB',340,'PDF'],['trainer-visit-week-4.jpg','Nectar','18 Jan 2027','840 KB',840,'JPG'],['osmosis-tea-demo.jpg',p(0),'18 Jan 2027','1.2 MB',1200,'JPG']]
+    .map(([name,author,date,size,kb,kind],i)=>({name,author,date,size,bytes:kb,kind,ts:+new Date(date)-i}))}
 /* ---------------- users ---------------- */
 function scrUsers(){
   const a=AD();const q=(a.q.u||'').toLowerCase();const fr=a.f.ur||'',fd=a.f.ud||'',fg=a.f.ug||'';
@@ -1616,6 +1627,11 @@ function adminModal(){
         <h4>Themes</h4><ul><li>Practical work with few materials</li><li>Large classes and group work</li></ul>
         <h4>Worth a follow-up</h4><p>Tororo · Physics S1 has been quiet since Tuesday.</p>`);
     return mwrap('Sample PDF',`<div class="alert info">${I('info')}<div><b>Example only.</b> The real PDF is made from each week’s group activity.</div></div><div class="pdfview">${body}</div>`,btnP('CLOSE','closeModal'),720)}
+  case 'a-file':{const g=grp(md.g);const x=groupFiles(g).find(f=>f.name===md.n);if(!x)return '';
+    const prev=x.kind==='JPG'?`<div style="height:300px;border-radius:4px;background:linear-gradient(135deg,#cfe3c2,#8fbf7f)"></div>`
+      :x.kind==='OGG'?`<div class="row" style="gap:12px;background:#f2f2f2;border-radius:24px;padding:10px 16px">${I('play','sm')}<div style="flex:1;height:4px;background:#ccc;border-radius:2px"><div style="width:30%;height:4px;background:#4368f5;border-radius:2px"></div></div><span class="cap">0:24 / 1:20</span></div>`
+      :`<div class="pdfview"><div class="pdfpage"><div class="pdfh">${esc(x.name.replace(/\.\w+$/,''))}</div><p class="cap">${esc(x.author)} · ${x.date}</p><div style="height:180px;margin-top:16px;background:repeating-linear-gradient(#fff 0 18px,#eee 18px 20px)"></div></div></div>`;
+    return mwrap(esc(x.name),`<div class="cap">${esc(x.author)} · ${x.date} · ${x.size}</div>${prev}`,btnF('DOWNLOAD','dlFile',`data-n="${esc(x.name)}"`)+btnP('CLOSE','closeModal'),720)}
   case 'a-delprog': return mwrap(`Delete ${esc(progName())}?`,`<p>Its groups, people, messages and files are deleted, and its WhatsApp groups are removed for everyone. You can’t undo this.</p>`,btnF('CANCEL','closeModal')+`<button class="btn primary" style="background:var(--error)" data-act="doDelProg">DELETE PROGRAM</button>`);
   case 'a-launch': return mwrap(`Launch ${esc(progName())}?`,`<p>Nectar sends each group’s invite link to its teachers on WhatsApp. Trainers get their alerts and digests. The first prompt goes out on Mon 18 Jan at 08:00 EAT.</p>
       ${a.groups.some(g=>!g.trainer)?`<div class="alert warning">${I('warn')}<div>${plural(a.groups.filter(g=>!g.trainer).length,'group')} ${a.groups.filter(g=>!g.trainer).length===1?'has':'have'} no trainer. They’ll still launch, without digests or alerts.</div></div>`:''}`,btnF('CANCEL','closeModal')+btnP('LAUNCH PROGRAM','doLaunch'));
@@ -1744,6 +1760,8 @@ Object.assign(A,{
   // groups
   openGroup(el){S.ad.menu=null;aGo('group',{group:el.dataset.id,gtab:el.dataset.t||'conv'})},
   gtab(el){S.ad.gtab=el.dataset.t;S.ad.menu=null;render()},
+  viewFile(el){S.ad.md={g:el.dataset.g,n:el.dataset.n};openModal('a-file')},
+  dlFile(el){snack(`Downloading ${el.dataset.n}`)},
   copyLink(){S.ad.menu=null;snack(L()?'Invite link copied':'Invite links are created when you launch the program');render()},
   askRename(el){const g=grp(el.dataset.id);S.ad.md={id:g.id,name:g.name};S.ad.menu=null;openModal('a-rename')},
   doRename(){const md=S.ad.md;const v=(md.name||'').trim();if(!v){md.err='Enter a group name';render();return}
